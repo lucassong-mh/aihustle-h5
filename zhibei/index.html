@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>好名堂</title>
+<title>AI-Hustle</title>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6EFDD;color:#26221C;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
   .box{text-align:center;padding:32px}
@@ -18,8 +18,8 @@
 </head>
 <body>
 <div class="box">
-  <div class="seal">名</div>
-  <h1>好名堂</h1>
+  <div class="seal" id="seal">·</div>
+  <h1 id="nm">加载中…</h1>
   <p id="st">正在打开…</p>
   <p id="sub" class="sub hidden">链接是固定的，不用关页面，恢复后会自动打开。</p>
   <a id="retry" class="retry hidden" href="">点这里重试</a>
@@ -31,6 +31,11 @@
   var retry = document.getElementById('retry');
   var extra = (location.search || '') + (location.hash || '');
   var timer = null;
+  var isZhibei = location.pathname.indexOf('/zhibei/') >= 0;
+  var svcName = isZhibei ? '指北教育' : '好名堂';
+  document.title = svcName;
+  document.getElementById('nm').textContent = svcName;
+  document.getElementById('seal').textContent = isZhibei ? '北' : '名';
   function go(target){
     location.replace(target.replace(/\/+$/, '') + '/' + extra);
   }
